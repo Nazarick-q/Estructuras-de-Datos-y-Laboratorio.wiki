@@ -114,38 +114,6 @@ Tamano en disco: 1.25 GB
 
 ---
 
-<html>
-<body>
-<h1>Lector (<code>Labo1_2.java</code>)</h1>
-<p>Consulta <code>matriz_100k.bin</code> de distintas formas sin cargarlo completo en memoria, usando <code>RandomAccessFile.seek()</code> para saltar directo a la posición exacta de cualquier dato (ver el cálculo en [[Formato del archivo|Formato-del-archivo]]).</p>
-<h2>Menú de opciones</h2>
-<p>Al ejecutarlo, se muestra un menú interactivo:</p>
-
-Opción | Qué hace
--- | --
-1. Leer una fila completa | Todos los valores de una fila específica
-2. Leer una columna completa | Todos los valores de una columna, recorriendo todas las filas
-3. Leer un intervalo de filas | Varias filas completas, en un rango [f1, f2]
-4. Leer un intervalo de columnas | Varias columnas, en un rango [c1, c2], para todas las filas
-5. Leer un dato específico | Un solo valor, dado (fila, columna)
-6. Leer un chunk | Submatriz: intervalo de filas y de columnas al mismo tiempo
-
-
-<p>Todas las entradas se validan contra los límites reales de la matriz (0 a <code>rows-1</code> / <code>cols-1</code>).</p>
-<h2>Nota sobre rendimiento</h2>
-<p>Los datos están ordenados por filas (<em>row-major</em>). Leer una fila completa es 1 sola lectura secuencial; leer una columna completa requiere 1 lectura por cada fila (100.000 lecturas) porque hay que "saltar" entre filas para juntar los valores de esa columna. El programa avisa esto en consola cuando corresponde.</p>
-<h2>Archivos que genera en cada consulta</h2>
-<p>Cada vez que se elige una opción del menú, el lector <strong>sobrescribe</strong> dos archivos con la información de esa consulta:</p>
-<h3><code>info_carga.txt</code></h3>
-<p>Resumen de lo cargado en RAM: qué operación se hizo, cuántas filas y cuáles (rango de índices), cuántas columnas y cuáles, y el total de valores.</p>
-<h3><code>datos_cargados.txt</code></h3>
-<p>El contenido completo cargado en esa consulta — una fila por línea, valores separados por espacio. Con los datos actuales (todo 1, separador 0), este archivo debería contener <strong>exclusivamente el valor <code>1</code></strong>.</p>
-<blockquote>
-</blockquote>
-<h2>Método central: <code>leerBitsDeFila</code></h2>
-<p>Toda la lógica de lectura pasa por un único método que, dado un rango de columnas <code>[c1, c2]</code> de una fila, calcula qué bytes empacados hay que traer del disco y desempaqueta solo esos bits — sin leer nunca la fila completa si no hace falta. Las 6 operaciones del menú son, en el fondo, distintas formas de llamar a este mismo método.</p></body></html><!--EndFragment-->
-</body>
-
 # Lector (`Labo1_2.java`)
 
 Consulta `matriz_100k.bin` de distintas formas sin cargarlo completo en memoria, usando `RandomAccessFile.seek()` para saltar directo a la posición exacta de cualquier dato (ver el cálculo en [[Formato del archivo|Formato-del-archivo]]).
@@ -179,8 +147,6 @@ Resumen de lo cargado en RAM: qué operación se hizo, cuántas filas y cuáles 
 ### `datos_cargados.txt`
 El contenido completo cargado en esa consulta — una fila por línea, valores separados por espacio. Con los datos actuales (todo 1, separador 0), este archivo debería contener **exclusivamente el valor `1`**.
 
-> Si `datos_cargados.txt` muestra 0s y 1s mezclados de forma aparentemente aleatoria, el `.bin` no fue generado con la versión actual del formato — ver [[Diagnóstico|Diagnóstico]] para confirmarlo.
-
 ## Método central: `leerBitsDeFila`
 
 Toda la lógica de lectura pasa por un único método que, dado un rango de columnas `[c1, c2]` de una fila, calcula qué bytes empacados hay que traer del disco y desempaqueta solo esos bits — sin leer nunca la fila completa si no hace falta. Las 6 operaciones del menú son, en el fondo, distintas formas de llamar a este mismo método.
@@ -199,13 +165,6 @@ Herramienta pequeña e independiente para verificar, sin pasar por el menú del 
 4. **Byte separador tras la fila 0** — debe ser `00`.
 5. **Primeros bytes de la fila 1** — deben volver a ser `FF`, confirmando que el separador no rompió la alineación de las filas siguientes.
 
-## Cómo correrlo
-
-```bash
-javac Diagnostico.java
-java Diagnostico
-```
-
 ## Ejemplo de salida esperada (archivo correcto)
 
 ```
@@ -220,4 +179,44 @@ Primeros 10 bytes de la fila 1 (deberian ser FF): FF FF FF FF FF FF FF FF FF FF
 
 ## Por qué existe esta herramienta
 
-Un error de desalineación en el lector (por ejemplo, asumir un separador donde en realidad el archivo tiene un prefijo de longitud de una versión anterior) produce un patrón de bits que parece aleatorio, aunque los datos reales sean puro 1. Este diagnóstico aísla el problema: revisa el archivo directamente, byte por byte, sin pasar por ninguna lógica de desempaquetado que pueda tener un bug — así se puede confirmar si el problema está en el `.bin` generado o en el código que lo lee.
+Un error de desalineación en el lector (por ejemplo, asumir un separador donde en realidad el archivo tiene un prefijo de longitud de una versión anterior) produce un patrón de bits que parece aleatorio, aunque los datos reales sean puro 1. Este diagnóstico aísla el problema: revisa el archivo directamente, byte por byte, sin pasar por ninguna lógica de desempaquetado que pueda tener un bug — así se puede confirmar si el problema está en el `.bin` generado o en el código que lo lee, principalmente creado para verificar un error durante el refinamiento de Labo1ED.java.
+
+---
+
+# Pruebas
+
+A continuación se adjuntaran imágenes de consola y .txt generados en los diferentes escenarios.
+
+```
+
+## Crear .Bin 
+<img width="673" height="557" alt="image" src="https://github.com/user-attachments/assets/2eb1a276-b165-4b43-bda8-d0816979f4bb" />
+
+```
+
+```
+
+## Diagnostico
+<img width="836" height="242" alt="image" src="https://github.com/user-attachments/assets/d9409eb3-f85c-4a70-a050-d2dd3e8c58be" />
+
+```
+
+```
+
+## Leer archivo
+<img width="464" height="387" alt="image" src="https://github.com/user-attachments/assets/298c30b5-9903-497a-b7d5-a61cddd220dd" />
+
+```
+
+```
+
+## Información cargada (.txt)
+<img width="369" height="151" alt="image" src="https://github.com/user-attachments/assets/57183a04-dc30-465b-8260-e11c4e0a5bee" />
+
+```
+
+```
+## Datos cargados (.txt)
+<img width="203" height="232" alt="image" src="https://github.com/user-attachments/assets/0ba6aa84-3d6e-45ff-9b14-408fbc7b940a" />
+
+```
