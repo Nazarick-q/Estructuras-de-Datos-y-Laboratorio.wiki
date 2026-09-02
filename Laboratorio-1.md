@@ -102,12 +102,7 @@ ARCHIVO | matriz_100k.bin | Nombre del archivo de salida
 VALOR_SEPARADOR | 0 | Byte reservado exclusivamente como separador
 HEADER_SIZE | 16 | Tamaño del encabezado en bytes
 
-
-<h2>Cómo correrlo</h2>
-<pre><code class="language-bash">javac Labo1ED.java
-java Labo1ED
-</code></pre>
-<p>Al terminar debe imprimir algo como:</p>
+<p>Al correr el programa debe imprimir algo como:</p>
 <pre><code>Listo en X.X s
 Tamano en disco: 1.25 GB
 </code></pre>
