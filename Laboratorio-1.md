@@ -114,9 +114,10 @@ Tamano en disco: 1.25 GB
 
 ---
 
-# <html>
+<html>
 <body>
-<!--StartFragment--><html><head></head><body><h1>Lector (<code>Labo1_2.java</code>)</h1>
+<!--StartFragment--><html><head></head><body><p><a href="https://claude.ai/chat/Labo1-Matriz-Binaria">← Volver a Labo 1 — Matriz binaria</a></p>
+<h1>Lector (<code>Labo1_2.java</code>)</h1>
 <p>Consulta <code>matriz_100k.bin</code> de distintas formas sin cargarlo completo en memoria, usando <code>RandomAccessFile.seek()</code> para saltar directo a la posición exacta de cualquier dato (ver el cálculo en [[Formato del archivo|Formato-del-archivo]]).</p>
 <h2>Menú de opciones</h2>
 <p>Al ejecutarlo, se muestra un menú interactivo:</p>
@@ -146,7 +147,46 @@ Opción | Qué hace
 <h2>Método central: <code>leerBitsDeFila</code></h2>
 <p>Toda la lógica de lectura pasa por un único método que, dado un rango de columnas <code>[c1, c2]</code> de una fila, calcula qué bytes empacados hay que traer del disco y desempaqueta solo esos bits — sin leer nunca la fila completa si no hace falta. Las 6 operaciones del menú son, en el fondo, distintas formas de llamar a este mismo método.</p></body></html><!--EndFragment-->
 </body>
-</html>
+</html>[[← Volver a Labo 1 — Matriz binaria](https://claude.ai/chat/Labo1-Matriz-Binaria)](Labo1-Matriz-Binaria)
+
+# Lector (`Labo1_2.java`)
+
+Consulta `matriz_100k.bin` de distintas formas sin cargarlo completo en memoria, usando `RandomAccessFile.seek()` para saltar directo a la posición exacta de cualquier dato (ver el cálculo en [[Formato del archivo|Formato-del-archivo]]).
+
+## Menú de opciones
+
+Al ejecutarlo, se muestra un menú interactivo:
+
+| Opción | Qué hace |
+|---|---|
+| 1. Leer una fila completa | Todos los valores de una fila específica |
+| 2. Leer una columna completa | Todos los valores de una columna, recorriendo todas las filas |
+| 3. Leer un intervalo de filas | Varias filas completas, en un rango `[f1, f2]` |
+| 4. Leer un intervalo de columnas | Varias columnas, en un rango `[c1, c2]`, para todas las filas |
+| 5. Leer un dato específico | Un solo valor, dado `(fila, columna)` |
+| 6. Leer un chunk | Submatriz: intervalo de filas **y** de columnas al mismo tiempo |
+
+Todas las entradas se validan contra los límites reales de la matriz (0 a `rows-1` / `cols-1`).
+
+## Nota sobre rendimiento
+
+Los datos están ordenados por filas (*row-major*). Leer una fila completa es 1 sola lectura secuencial; leer una columna completa requiere 1 lectura por cada fila (100.000 lecturas) porque hay que "saltar" entre filas para juntar los valores de esa columna. El programa avisa esto en consola cuando corresponde.
+
+## Archivos que genera en cada consulta
+
+Cada vez que se elige una opción del menú, el lector **sobrescribe** dos archivos con la información de esa consulta:
+
+### `info_carga.txt`
+Resumen de lo cargado en RAM: qué operación se hizo, cuántas filas y cuáles (rango de índices), cuántas columnas y cuáles, y el total de valores.
+
+### `datos_cargados.txt`
+El contenido completo cargado en esa consulta — una fila por línea, valores separados por espacio. Con los datos actuales (todo 1, separador 0), este archivo debería contener **exclusivamente el valor `1`**.
+
+> Si `datos_cargados.txt` muestra 0s y 1s mezclados de forma aparentemente aleatoria, el `.bin` no fue generado con la versión actual del formato — ver [[Diagnóstico|Diagnóstico]] para confirmarlo.
+
+## Método central: `leerBitsDeFila`
+
+Toda la lógica de lectura pasa por un único método que, dado un rango de columnas `[c1, c2]` de una fila, calcula qué bytes empacados hay que traer del disco y desempaqueta solo esos bits — sin leer nunca la fila completa si no hace falta. Las 6 operaciones del menú son, en el fondo, distintas formas de llamar a este mismo método.
 
 ---
 
