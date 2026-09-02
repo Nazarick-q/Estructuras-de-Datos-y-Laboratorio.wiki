@@ -4,10 +4,10 @@ tengo este markdown de una wiki de github, pero tengo problemas con los enlaces,
 <p>Este proyecto genera, almacena y consulta una matriz binaria masiva (100.000 filas x 100.000 columnas) usando un formato de archivo compacto y de acceso aleatorio eficiente, sin necesidad de cargar la matriz completa en memoria.</p>
 <h2>Contenido de la wiki</h2>
 <ul>
-<li><strong>[[Formato del archivo|Formato-del-archivo]]</strong> — cómo está estructurado <code>matriz_100k.bin</code> a nivel de bytes.</li>
-<li><strong>[[Generador (Labo1ED)|Generador-Labo1ED]]</strong> — cómo se crea la matriz.</li>
-<li><strong>[[Lector (Labo1_2)|Lector-Labo1_2]]</strong> — cómo se consulta la matriz (menú interactivo).</li>
-<li><strong>[[Diagnóstico]]</strong> — herramienta para verificar que el archivo binario esté bien formado.</li>
+<li><strong>Formato del archivo</strong> — cómo está estructurado <code>matriz_100k.bin</code> a nivel de bytes.</li>
+<li><strong>Generador (Labo1ED)</strong> — cómo se crea la matriz.</li>
+<li><strong>Lector (Labo1_2)</strong> — cómo se consulta la matriz (menú interactivo).</li>
+<li><strong>Diagnóstico</strong> — herramienta para verificar que el archivo binario esté bien formado.</li>
 </ul>
 <h2>Resumen rápido</h2>
 
@@ -65,7 +65,7 @@ Para 100.000 x 100.000:
 - `rowStride` = 12.500 + 1 (separador) = 12.501 bytes por fila
 - Tamaño total = 16 (header) + 100.000 x 12.501 = **1.250.100.016 bytes** (~1.25 GB)
 
-Si el tamaño real del archivo no coincide exactamente con este número, el archivo podría estar generando un error (ver página [[Diagnóstico|Diagnóstico]]).
+Si el tamaño real del archivo no coincide exactamente con este número, el archivo podría estar generando un error (ver página [Diagnóstico](#Diagnostico)).
 
 ## Cálculo de posiciones (acceso aleatorio)
 
