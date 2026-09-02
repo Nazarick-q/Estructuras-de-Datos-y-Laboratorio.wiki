@@ -22,18 +22,6 @@ datos_cargados.txt | Se regenera en cada consulta: los valores cargados
 
 <h2>Idea central del proyecto</h2>
 <p>Un archivo en disco es, físicamente, siempre una secuencia lineal de bytes — no existe una "matriz real" almacenada como tal. Este proyecto construye la estructura de matriz mediante convención: un encabezado con las dimensiones, seguido de filas empacadas en bits en orden <em>row-major</em>, cada una delimitada por un byte separador reconocible sin ambigüedad.</p>
-<h2>Cómo correrlo</h2>
-<pre><code class="language-bash">javac Labo1ED.java
-java Labo1ED
-# genera matriz_100k.bin (~1.25 GB)
-
-javac Labo1_2.java
-java Labo1_2
-# abre el menu interactivo de consultas
-</code></pre>
-<p>Ver detalles de cada paso en las páginas enlazadas arriba.</p></body></html><!--EndFragment-->
-</body>
-</html>
 
 ---
 
