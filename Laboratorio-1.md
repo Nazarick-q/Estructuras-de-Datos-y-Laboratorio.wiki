@@ -145,7 +145,6 @@ Opción | Qué hace
 <h2>Método central: <code>leerBitsDeFila</code></h2>
 <p>Toda la lógica de lectura pasa por un único método que, dado un rango de columnas <code>[c1, c2]</code> de una fila, calcula qué bytes empacados hay que traer del disco y desempaqueta solo esos bits — sin leer nunca la fila completa si no hace falta. Las 6 operaciones del menú son, en el fondo, distintas formas de llamar a este mismo método.</p></body></html><!--EndFragment-->
 </body>
-</html>[[← Volver a Labo 1 — Matriz binaria](https://claude.ai/chat/Labo1-Matriz-Binaria)](Labo1-Matriz-Binaria)
 
 # Lector (`Labo1_2.java`)
 
