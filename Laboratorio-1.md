@@ -25,7 +25,7 @@ datos_cargados.txt | Se regenera en cada consulta: los valores cargados
 
 ---
 
-# Formato del archivo (`matriz_100k.bin`)
+# 1. Formato del archivo (`matriz_100k.bin`)
 
 ## Por qué este diseño
 
@@ -83,7 +83,7 @@ Esto es lo que permite que el [[Lector (Labo1_2)|Lector-Labo1_2]] use `RandomAcc
 
 # <html>
 <body>
-<!--StartFragment--><html><head></head><body><h1>Generador (<code>Labo1ED.java</code>)</h1>
+<!--StartFragment--><html><head></head><body><h1>2. Generador (<code>Labo1ED.java</code>)</h1>
 <p>Genera <code>matriz_100k.bin</code> siguiendo el formato descrito en [[Formato del archivo|Formato-del-archivo]].</p>
 <h2>Qué hace</h2>
 <ol>
@@ -114,7 +114,7 @@ Tamano en disco: 1.25 GB
 
 ---
 
-# Lector (`Labo1_2.java`)
+# 3. Lector (`Labo1_2.java`)
 
 Consulta `matriz_100k.bin` de distintas formas sin cargarlo completo en memoria, usando `RandomAccessFile.seek()` para saltar directo a la posición exacta de cualquier dato (ver el cálculo en [[Formato del archivo|Formato-del-archivo]]).
 
@@ -153,7 +153,7 @@ Toda la lógica de lectura pasa por un único método que, dado un rango de colu
 
 ---
 
-# Diagnóstico (`Diagnostico.java`)
+# 4. Diagnóstico (`Diagnostico.java`)
 
 Herramienta pequeña e independiente para verificar, sin pasar por el menú del [[Lector (Labo1_2)|Lector-Labo1_2]], que `matriz_100k.bin` tiene el formato correcto descrito en [[Formato del archivo|Formato-del-archivo]].
 
@@ -183,7 +183,7 @@ Un error de desalineación en el lector (por ejemplo, asumir un separador donde 
 
 ---
 
-# Pruebas
+# 5. Pruebas
 
 A continuación se adjuntaran imágenes de consola y .txt generados en los diferentes escenarios.
 
