@@ -187,36 +187,18 @@ Un error de desalineación en el lector (por ejemplo, asumir un separador donde 
 
 A continuación se adjuntaran imágenes de consola y .txt generados en los diferentes escenarios.
 
-```
 
 ## Crear .Bin 
 <img width="673" height="557" alt="image" src="https://github.com/user-attachments/assets/2eb1a276-b165-4b43-bda8-d0816979f4bb" />
 
-```
-
-```
-
 ## Diagnostico
 <img width="836" height="242" alt="image" src="https://github.com/user-attachments/assets/d9409eb3-f85c-4a70-a050-d2dd3e8c58be" />
-
-```
-
-```
 
 ## Leer archivo
 <img width="464" height="387" alt="image" src="https://github.com/user-attachments/assets/298c30b5-9903-497a-b7d5-a61cddd220dd" />
 
-```
-
-```
-
 ## Información cargada (.txt)
 <img width="369" height="151" alt="image" src="https://github.com/user-attachments/assets/57183a04-dc30-465b-8260-e11c4e0a5bee" />
 
-```
-
-```
 ## Datos cargados (.txt)
 <img width="203" height="232" alt="image" src="https://github.com/user-attachments/assets/0ba6aa84-3d6e-45ff-9b14-408fbc7b940a" />
-
-```
