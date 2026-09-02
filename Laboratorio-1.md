@@ -34,7 +34,7 @@ datos_cargados.txt | Se regenera en cada consulta: los valores cargados
 
 ---
 
-# # Formato del archivo (`matriz_100k.bin`)
+# Formato del archivo (`matriz_100k.bin`)
 
 ## Por qué este diseño
 
