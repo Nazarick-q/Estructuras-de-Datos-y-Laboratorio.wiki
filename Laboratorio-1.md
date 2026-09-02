@@ -77,7 +77,7 @@ bitDentroDelByte   = 7 - (c % 8)
 offsetEnElArchivo  = 16 + f * rowStride + byteDentroDeLaFila
 ```
 
-Esto es lo que permite que el [[Lector (Labo1_2)|Lector-Labo1_2]] use `RandomAccessFile.seek()` para ir directo a cualquier fila, columna, o rango, sin cargar la matriz completa en memoria.
+Esto es lo que permite que el [Lector (Labo1_2)](#Lector-Labo1_2) use `RandomAccessFile.seek()` para ir directo a cualquier fila, columna, o rango, sin cargar la matriz completa en memoria.
 
 ---
 
@@ -106,7 +106,7 @@ HEADER_SIZE | 16 | Tamaño del encabezado en bytes
 <pre><code>Listo en X.X s
 Tamano en disco: 1.25 GB
 </code></pre>
-<p>Si el tamaño impreso no es ~1.25 GB, algo salió mal — revisa la página [[Diagnóstico|Diagnóstico]].</p>
+<p>Si el tamaño impreso no es ~1.25 GB, algo salió mal — revisa la página [Diagnóstico](#Diagnóstico).</p>
 <h2>Por qué se reutiliza el mismo bloque de datos</h2>
 <p>Como cada dato de la matriz vale siempre 1, cada byte de datos empacado da siempre el mismo resultado (<code>0xFF</code>). No hay necesidad de generar cada fila por separado ni de usar aleatoriedad — se arma el bloque una vez y se escribe 100.000 veces, lo que además hace la generación mucho más rápida.</p></body></html><!--EndFragment-->
 </body>
@@ -155,7 +155,7 @@ Toda la lógica de lectura pasa por un único método que, dado un rango de colu
 
 # 4. Diagnóstico (`Diagnostico.java`)
 
-Herramienta pequeña e independiente para verificar, sin pasar por el menú del [[Lector (Labo1_2)|Lector-Labo1_2]], que `matriz_100k.bin` tiene el formato correcto descrito en [[Formato del archivo|Formato-del-archivo]].
+Herramienta pequeña e independiente para verificar, sin pasar por el menú del [Lector (Labo1_2)](#Lector-Labo1_2), que `matriz_100k.bin` tiene el formato correcto descrito en [Formato del archivo](#Formato-del-archivo).
 
 ## Qué revisa
 
