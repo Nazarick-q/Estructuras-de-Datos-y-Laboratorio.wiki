@@ -116,7 +116,6 @@ Tamano en disco: 1.25 GB
 
 <html>
 <body>
-<!--StartFragment--><html><head></head><body><p><a href="https://claude.ai/chat/Labo1-Matriz-Binaria">← Volver a Labo 1 — Matriz binaria</a></p>
 <h1>Lector (<code>Labo1_2.java</code>)</h1>
 <p>Consulta <code>matriz_100k.bin</code> de distintas formas sin cargarlo completo en memoria, usando <code>RandomAccessFile.seek()</code> para saltar directo a la posición exacta de cualquier dato (ver el cálculo en [[Formato del archivo|Formato-del-archivo]]).</p>
 <h2>Menú de opciones</h2>
@@ -142,7 +141,6 @@ Opción | Qué hace
 <h3><code>datos_cargados.txt</code></h3>
 <p>El contenido completo cargado en esa consulta — una fila por línea, valores separados por espacio. Con los datos actuales (todo 1, separador 0), este archivo debería contener <strong>exclusivamente el valor <code>1</code></strong>.</p>
 <blockquote>
-<p>Si <code>datos_cargados.txt</code> muestra 0s y 1s mezclados de forma aparentemente aleatoria, el <code>.bin</code> no fue generado con la versión actual del formato — ver [[Diagnóstico|Diagnóstico]] para confirmarlo.</p>
 </blockquote>
 <h2>Método central: <code>leerBitsDeFila</code></h2>
 <p>Toda la lógica de lectura pasa por un único método que, dado un rango de columnas <code>[c1, c2]</code> de una fila, calcula qué bytes empacados hay que traer del disco y desempaqueta solo esos bits — sin leer nunca la fila completa si no hace falta. Las 6 operaciones del menú son, en el fondo, distintas formas de llamar a este mismo método.</p></body></html><!--EndFragment-->
