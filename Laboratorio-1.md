@@ -65,7 +65,7 @@ Para 100.000 x 100.000:
 - `rowStride` = 12.500 + 1 (separador) = 12.501 bytes por fila
 - Tamaño total = 16 (header) + 100.000 x 12.501 = **1.250.100.016 bytes** (~1.25 GB)
 
-Si el tamaño real del archivo no coincide exactamente con este número, el archivo podría estar generando un error (ver página [[Diagnóstico|Diagnóstico]]).
+Si el tamaño real del archivo no coincide exactamente con este número, el archivo podría estar generando un error (ver página [Diagnóstico](#Diagnostico)).
 
 ## Cálculo de posiciones (acceso aleatorio)
 
