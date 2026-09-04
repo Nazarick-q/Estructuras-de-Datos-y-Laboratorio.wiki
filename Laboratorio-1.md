@@ -1,4 +1,4 @@
-tengo este markdown de una wiki de github, pero tengo problemas con los enlaces, los cuales no apuntan de forma correcta, y que no esta bien ennumerado, podrias ayudarme con eso y el html? : <html>
+<html>
 <body>
 <!--StartFragment--><html><head></head><body><h1>Labo1ED — Matriz binaria de 100.000 x 100.000</h1>
 <p>Este proyecto genera, almacena y consulta una matriz binaria masiva (100.000 filas x 100.000 columnas) usando un formato de archivo compacto y de acceso aleatorio eficiente, sin necesidad de cargar la matriz completa en memoria.</p>
